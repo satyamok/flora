@@ -13,7 +13,7 @@ npm run build && npm start   # production
 
 ## Before going live
 
-Set your real domain so canonical URLs, sitemap, robots.txt, Open Graph and JSON-LD use it:
+Set your real domain so the WhatsApp link preview, canonical URLs, sitemap, robots.txt and JSON-LD use it (on Vercel the production domain is detected automatically):
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.com
@@ -27,7 +27,7 @@ Photos are in `public/images/`.
 ## SEO included
 
 - Title, description, keywords, canonical URL, Open Graph and Twitter cards (`app/layout.tsx`)
-- Generated social share image (`app/opengraph-image.tsx`)
+- Link preview card for WhatsApp, Facebook, X, etc. (`app/opengraph-image.jpg`, 1200×630, ~150 KB, so WhatsApp shows the big preview)
 - `JewelryStore` + `FAQPage` structured data (JSON-LD) in `app/page.tsx`
 - `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`
 - Statically prerendered page, optimized images via `next/image` with descriptive file names and alt text

@@ -4,7 +4,14 @@ export const site = {
   tagline: "Wear Your Shine",
   description:
     "Flora Jewels is Indore's biggest artificial jewellery store. Shop elegant, timeless imitation jewellery – kundan & polki sets, chokers, pearl necklaces, earrings, neck chains, bracelets and vintage watches – at 121 Bank Colony, Narendra Tiwari Marg, Indore.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.florajewelsindore.com").replace(/\/$/, ""),
+  // Absolute site URL, used for link previews (WhatsApp, Facebook, etc.), canonical URLs and the sitemap.
+  // Set NEXT_PUBLIC_SITE_URL to your domain; on Vercel the production domain is picked up automatically.
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+    (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) ||
+    "https://www.florajewelsindore.com"
+  ).replace(/\/$/, ""),
   phoneDisplay: "+91 99266 11136",
   phoneE164: "+919926611136",
   whatsappNumber: "919926611136",
